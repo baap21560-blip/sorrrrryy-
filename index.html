@@ -111,7 +111,7 @@ input,textarea{
 </div>
 
 <script>
-emailjs.init('989unjQh5R182NOCH'); // Replace with your EmailJS public key
+emailjs.init('989unjQh5R182NOCH'); 
 
 // EMAILJS TEMPLATE VARIABLES NEEDED:
 // {{from_name}}
@@ -129,7 +129,7 @@ function replyChoice(choice){
 document.getElementById('replyForm').addEventListener('submit', function(e){
   e.preventDefault();
 
-  emailjs.send('service_642fg0k', 'template_uap4a55', {
+  emailjs.send('service_642fg0k', 'template_qxdybvg', {
     from_name: 'Ria',
     message: document.getElementById('reply').value,
   }).then(function(){
