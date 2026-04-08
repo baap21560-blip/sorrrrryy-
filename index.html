@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 💖</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(135deg,#ffd6e7,#ffeef7,#e7d8ff);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow-x:hidden;
+  padding:20px;
+}
+.container{
+  background:rgba(255,255,255,0.95);
+  width:90%;
+  max-width:750px;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  animation:fadeIn 1.5s ease;
+}
+h1{color:#ff4f87;font-size:3em;margin-bottom:20px;}
+p{font-size:1.15em;color:#444;line-height:1.8;margin-bottom:18px;}
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ff4f87;
+  color:white;
+  font-size:1em;
+  cursor:pointer;
+  transition:0.3s;
+  margin:8px;
+}
+button:hover{background:#e63b73;transform:scale(1.05);}
+.choice-box{margin-top:25px;}
+.hidden-message{
+  display:none;
+  margin-top:20px;
+  font-size:1.2em;
+  color:#ff4f87;
+  font-weight:bold;
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:12px;
+  border:1px solid #ddd;
+}
+.hearts{
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  top:0;
+  left:0;
+}
+.heart{
+  position:absolute;
+  color:#ff6b9e;
+  animation:float 6s linear infinite;
+  font-size:20px;
+}
+@keyframes float{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+  <h1>I'm Really Sorry 💖</h1>
+  <p>Hey love, I truly didn’t mean to upset you with what I said.</p>
+  <p>When I asked how you were going to come, I wasn’t trying to doubt you or make it sound like I didn’t want you here.</p>
+  <p>I was honestly just surprised, excited, and curious because the thought of you actually coming to see me made my heart race.</p>
+  <p>You being so far away made me wonder how you were planning everything, and I asked in the wrong way.</p>
+  <p>If my words made you feel hurt in any way... I’m deeply sorry ❤️</p>
+  <p>Please know I care about you and I’d love to hear what you had planned 💕</p>
+
+  <button onclick="forgiveMe()">Forgive Me? 🌹</button>
+  <div class="hidden-message" id="message">Thank you for hearing me out ❤️</div>
+
+  <div class="choice-box">
+    <h3 style="margin-top:25px;color:#ff4f87;">Choose How You Feel 💌</h3>
+    <button onclick="replyChoice('I forgive you ❤️')">I Forgive You ❤️</button>
+    <button onclick="replyChoice('Still a little mad 😤')">Still Mad 😤</button>
+    <button onclick="replyChoice('Let us talk 💬')">Let’s Talk 💬</button>
+  </div>
+
+  <div style="margin-top:30px;">
+    <h3 style="color:#ff4f87;">Send Me Your Reply 💕</h3>
+    <form id="replyForm">
+      <textarea id="reply" rows="4" placeholder="Write your message here..." required></textarea>
+      <button type="submit">Send Reply 📩</button>
+    </form>
+  </div>
+</div>
+
+<script>
+emailjs.init('989unjQh5R182NOCH'); // Replace with your EmailJS public key
+
+// EMAILJS TEMPLATE VARIABLES NEEDED:
+// {{from_name}}
+// {{message}}
+// {{to_name}}
+
+function forgiveMe(){
+  document.getElementById('message').style.display='block';
+}
+
+function replyChoice(choice){
+  document.getElementById('reply').value = choice;
+}
+
+document.getElementById('replyForm').addEventListener('submit', function(e){
+  e.preventDefault();
+
+  emailjs.send('service_642fg0k', 'template_uap4a55', {
+    from_name: 'Ria',
+    message: document.getElementById('reply').value,
+  }).then(function(){
+    alert('Message sent successfully 💖');
+  }, function(error){
+    alert('Failed to send 😢 Check EmailJS setup');
+    console.log(error);
+  });
+});
+
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML='💖';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(Math.random()*20+15)+'px';
+  heart.style.animationDuration=(Math.random()*3+3)+'s';
+  document.getElementById('hearts').appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+</script>
+</body>
+</html>
